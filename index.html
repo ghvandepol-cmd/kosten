@@ -44,11 +44,12 @@ h1 .sv,h2 .sv,h3 .sv{font-size:.55em;font-weight:600}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mut)}
 .pill[data-m=local]::before{background:var(--ok)}
 .pill[data-m=mem]::before,.pill[data-m=off]::before{background:var(--err)}
-.tabs{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs{position:fixed;inset:auto 0 0 0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 10px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none;min-height:56px}
 .tabs a[aria-current=page]{color:var(--ink)}
 .tabs svg{width:24px;height:24px}
 .tabs a{line-height:1.15;text-align:center}
+.tabs .sv.b{font-size:11px}
 svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
 @media(min-width:900px){.tabs{position:static;display:flex;gap:4px;border:0;max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}.tabs a{flex-direction:row;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;font-size:15px}.tabs a[aria-current=page]{background:var(--card)}.tabs svg{width:20px;height:20px}main{padding-bottom:48px}}
@@ -73,6 +74,7 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
   <a href="#start" data-v="start"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Home<i class="sv b">Hem</i></span></a>
   <a href="#uitgaven" data-v="uitgaven"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>Expenses<i class="sv b">Utgifter</i></span></a>
   <a href="#grafiek" data-v="grafiek"><svg class="i" viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg><span>Chart<i class="sv b">Diagram</i></span></a>
+  <a href="#meters" data-v="meters"><svg class="i" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0116 0"/><path d="M12 16l4.5-5"/><path d="M4 20h16"/></svg><span>Meters<i class="sv b">Mätare</i></span></a>
   <a href="#instellingen" data-v="instellingen"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg><span>Settings<i class="sv b">Inställningar</i></span></a>
 </nav>
 
@@ -135,6 +137,7 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
         </button>
       </div>
       <p class="gal"><label for="s-gal" class="lnk" tabindex="0" role="button">Or pick a photo from your gallery<i class="sv b">Eller välj ett foto från galleriet</i></label></p>
+      <p class="gal"><button type="button" class="lnk" id="a-meter">Enter a meter reading<i class="sv b">Ange mätarställning</i></button></p>
       <p class="hint" id="bk-warn" hidden></p>
       <input type="file" id="s-cam" accept="image/*" capture="environment" hidden>
       <input type="file" id="s-gal" accept="image/*" hidden>
@@ -169,7 +172,8 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
 .g-sub{margin:-6px 0 14px;color:var(--mut);font-size:16px}
 #v-grafiek{display:flex;flex-direction:column}
 .g-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
-@media(max-width:700px){#g-pre{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw);scrollbar-width:none}#g-pre .chip{flex:none}.g-row{order:5;margin-top:0}.g-row .g-dates{flex:1 1 100%}#v-grafiek>.scroll{order:6}}
+#v-meters{display:flex;flex-direction:column}
+@media(max-width:700px){#g-pre,#mg-pre{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(16px,4vw));padding-inline:max(16px,4vw);scrollbar-width:none}#g-pre .chip,#mg-pre .chip{flex:none}.g-row{order:5;margin-top:0}.g-row .g-dates{flex:1 1 100%}#v-grafiek>.scroll,#v-meters>.scroll{order:6}}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
 .chip[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
@@ -196,14 +200,14 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
 .fig{position:relative;height:clamp(300px,52vw,420px);margin:4px 0 18px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;overflow:visible}
 .fig .empty{position:absolute;inset:0;display:grid;place-content:center;gap:12px;justify-items:center}
-#chart text{font-size:13px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-#chart text.dl{fill:var(--ink);font-weight:700}
-#chart .grid{stroke:var(--line);stroke-width:1}
-#chart .grid.zero{stroke:var(--mut)}
-#chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#chart .tr{fill:none;stroke-width:1.5;stroke-dasharray:2 5;opacity:.75}
-#chart .pt{stroke:var(--bg);stroke-width:2}
-#chart .xh{stroke:var(--mut);stroke-width:1}
+.fig svg text{font-size:13px;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.fig svg text.dl{fill:var(--ink);font-weight:700}
+.fig svg .grid{stroke:var(--line);stroke-width:1}
+.fig svg .grid.zero{stroke:var(--mut)}
+.fig svg .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fig svg .tr{fill:none;stroke-width:1.5;stroke-dasharray:2 5;opacity:.75}
+.fig svg .pt{stroke:var(--bg);stroke-width:2}
+.fig svg .xh{stroke:var(--mut);stroke-width:1}
 .tip{position:absolute;z-index:3;pointer-events:none;background:var(--bg);border:1.5px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:14px;min-width:180px;max-width:260px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
 .tip b{display:block;margin-bottom:4px}
 .tip div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
@@ -248,6 +252,31 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
   <div class="scroll"><table class="tbl stack" id="g-tbl"></table></div>
 </section>
 
+<section id="v-meters" class="view" hidden>
+  <div class="lh"><h1 class="t">Meters <i class="sv">Mätare</i></h1><button type="button" class="btn pri" id="m-add" style="margin-bottom:14px">+ Reading <i class="sv">Avläsning</i></button></div>
+  <div class="mcards" id="m-cards"></div>
+  <h2 class="t2" id="mg-title"></h2>
+  <p class="g-sub" id="mg-sub"></p>
+  <div class="chips" id="mg-pre" role="group" aria-label="Period">
+    <button type="button" class="chip st" data-p="3m">3 months<i class="sv b">3 månader</i></button>
+    <button type="button" class="chip st" data-p="12m">12 months<i class="sv b">12 månader</i></button>
+    <button type="button" class="chip st" data-p="jaar">This year<i class="sv b">I år</i></button>
+    <button type="button" class="chip st" data-p="vjaar">Last year<i class="sv b">Förra året</i></button>
+    <button type="button" class="chip st" data-p="alles">All<i class="sv b">Allt</i></button>
+  </div>
+  <div class="g-row" id="mg-row">
+    <div class="fld"><span>Group by <i class="sv">Per</i></span><div class="seg" id="mg-grp"><button type="button" data-g="dag">day<i class="sv b">dag</i></button><button type="button" data-g="week">week<i class="sv b">vecka</i></button><button type="button" data-g="maand">month<i class="sv b">månad</i></button><button type="button" data-g="jaar">year<i class="sv b">år</i></button></div></div>
+    <div class="fld"><span>Show <i class="sv">Visa</i></span><div class="seg" id="mg-val"><button type="button" data-k="use">usage<i class="sv b">förbrukning</i></button><button type="button" data-k="cost">cost<i class="sv b">kostnad</i></button></div></div>
+    <div class="fld" id="mg-unit-w"><span>Unit <i class="sv">Enhet</i></span><div class="seg" id="mg-unit"><button type="button" data-u="m3">m³</button><button type="button" data-u="L">L</button></div></div>
+  </div>
+  <div class="fig" id="mfig">
+    <svg id="mchart" role="img" aria-label="Line chart of meter usage per period"></svg>
+    <div class="tip" id="mtip" hidden></div>
+    <div class="empty" id="mg-empty" hidden></div>
+  </div>
+  <div class="scroll"><table class="tbl stack" id="m-tbl"></table></div>
+</section>
+
 <style>
 .sets{display:grid;gap:16px}
 @media(min-width:760px){.sets{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
@@ -271,6 +300,19 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
 .rates input{min-height:40px;border:1.5px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);font-size:16px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .card p{margin:0}
+.newcat select{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 8px;background:var(--bg);font-size:16px;color:var(--ink)}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0 0 20px}
+.mcard{display:grid;gap:2px;align-content:start;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);cursor:pointer}
+.mcard[aria-pressed=true]{border-color:var(--ink);background:var(--card)}
+.mc-h{display:flex;align-items:center;gap:8px}
+.mc-h small{margin-left:auto}
+.mc-v{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}
+.mcard small{color:var(--mut);font-size:14px}
+.t2{font-size:clamp(24px,4vw,32px);font-weight:800;margin:0 0 12px}
+.rrow{cursor:pointer}
+.rrow:hover td{background:var(--card)}
+.rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rgrid .fld input{text-align:right}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 @media(max-width:420px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 #d-code{text-transform:uppercase;letter-spacing:.08em;font-variant-numeric:tabular-nums}
@@ -292,6 +334,12 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
       <ul class="catlist" id="s-cats"></ul>
       <div class="newcat"><input id="s-newcat" placeholder="New category" maxlength="40" aria-label="New category"><button type="button" class="btn sm" id="s-addcat">Add <i class="sv">Lägg till</i></button></div>
       <p class="hint">A category that is still in use can be renamed but not deleted.</p>
+    </section>
+    <section class="card">
+      <h2>Meters <i class="sv">Mätare</i></h2>
+      <ul class="catlist" id="s-meters"></ul>
+      <div class="newcat"><input id="s-newmeter" placeholder="New meter, e.g. Solar" maxlength="40" aria-label="New meter"><select id="s-mtype" aria-label="Meter type"><option value="el">Electricity (kWh)</option><option value="water">Water (m³ / L)</option><option value="gas">Gas (m³)</option></select><button type="button" class="btn sm" id="s-addmeter">Add <i class="sv">Lägg till</i></button></div>
+      <p class="hint">Usage is the current reading minus the previous one. Meter costs are shown under Meters and are not added to your expenses, so a utility bill you also enter as an expense is not counted twice.</p>
     </section>
     <section class="card">
       <h2>Currency and VAT rates <i class="sv">Valuta och momssatser</i></h2>
@@ -320,7 +368,7 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
     <section class="card">
       <h2>Backup and export <i class="sv">Säkerhetskopia och export</i></h2>
       <p>CSV for Excel (semicolon separated, decimal comma), or a full backup as JSON including all photos. Restoring a backup adds missing and newer expenses; nothing is deleted.</p>
-      <div class="btns"><button type="button" class="btn" id="x-csv">CSV for Excel <i class="sv">CSV för Excel</i></button><button type="button" class="btn" id="x-json">Make backup <i class="sv">Skapa säkerhetskopia</i></button><label class="btn ghost" for="x-imp" tabindex="0" role="button">Restore backup <i class="sv">Återställ säkerhetskopia</i></label><input type="file" id="x-imp" accept=".json,application/json" hidden></div>
+      <div class="btns"><button type="button" class="btn" id="x-csv">CSV for Excel <i class="sv">CSV för Excel</i></button><button type="button" class="btn" id="x-json">Make backup <i class="sv">Skapa säkerhetskopia</i></button><button type="button" class="btn ghost" id="x-rcsv">Meter readings CSV <i class="sv">Mätarställningar CSV</i></button><label class="btn ghost" for="x-imp" tabindex="0" role="button">Restore backup <i class="sv">Återställ säkerhetskopia</i></label><input type="file" id="x-imp" accept=".json,application/json" hidden></div>
       <p class="hint" id="x-msg" role="status"></p>
     </section>
     <section class="card">
@@ -422,6 +470,43 @@ main{max-width:1100px;margin:0 auto;padding:4px max(16px,4vw) 96px}
     </footer>
   </form>
 </div>
+<div class="sheet" id="rsheet" hidden>
+  <form class="panel" id="rfrm" role="dialog" aria-modal="true" aria-labelledby="r-title" novalidate>
+    <header class="sh-head"><h2 id="r-title">New meter reading <i class="sv">Ny mätarställning</i></h2><button type="button" class="icon-btn" id="r-close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+    <div class="sh-body">
+      <div class="fields">
+        <label class="fld"><span>Meter <i class="sv">Mätare</i></span><select id="r-meter"></select></label>
+        <label class="fld"><span>Date <i class="sv">Datum</i></span><input type="date" id="r-date"></label>
+      </div>
+      <section class="vat">
+        <div class="vat-h"><h3>Reading <i class="sv">Mätarställning</i></h3><div class="seg" id="r-unit" role="group" aria-label="Unit"></div></div>
+        <div class="rgrid">
+          <label class="fld"><span>Current reading<i class="sv b">Aktuell ställning</i></span><input id="r-cur" inputmode="decimal" autocomplete="off"></label>
+          <label class="fld"><span>Previous reading<i class="sv b">Föregående ställning</i></span><input id="r-prev" inputmode="decimal" autocomplete="off"></label>
+        </div>
+        <label class="chk"><input type="checkbox" id="r-first"><span>First reading of this meter (start value)<i class="sv b">Första avläsningen</i></span></label>
+        <p class="hint" id="r-hint" style="margin-top:2px"></p>
+        <dl class="tot"><div><dt>Usage<i class="sv b">Förbrukning</i></dt><dd id="r-use">–</dd></div><div><dt>Per day<i class="sv b">Per dag</i></dt><dd id="r-day">–</dd></div><div class="big"><dt>Cost<i class="sv b">Kostnad</i></dt><dd id="r-cost">–</dd></div></dl>
+      </section>
+      <section class="vat">
+        <div class="vat-h"><h3>Price, optional <i class="sv">Pris, valfritt</i></h3></div>
+        <div class="rgrid">
+          <label class="fld"><span id="r-plabel">Price per kWh</span><input id="r-price" inputmode="decimal" placeholder="0.00" autocomplete="off"></label>
+          <label class="fld"><span>Currency <i class="sv">Valuta</i></span><select id="r-curc"></select></label>
+        </div>
+        <button type="button" class="btn sm ghost" id="r-last" style="margin-top:10px" hidden></button>
+      </section>
+      <label class="fld"><span>Note <i class="sv">Anteckning</i></span><textarea id="r-note" rows="2" maxlength="500"></textarea></label>
+      <p class="err" id="r-err" role="alert"></p>
+    </div>
+    <footer class="sh-foot">
+      <button type="button" class="btn ghost danger" id="r-del" hidden>Delete <i class="sv">Ta bort</i></button>
+      <span class="sp"></span>
+      <button type="button" class="btn ghost" id="r-cancel">Cancel <i class="sv">Avbryt</i></button>
+      <button type="submit" class="btn pri" id="r-save">Save <i class="sv">Spara</i></button>
+    </footer>
+  </form>
+</div>
 <div class="lb" id="lb" hidden><img id="lb-img" alt="Receipt photo, large"><button type="button" class="btn sm" id="lb-x">Close <i class="sv">Stäng</i></button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -437,6 +522,7 @@ const todayStr=()=>fmtD(new Date());
 const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const okDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&fmtD(parseD(s))===s;
 const r2=n=>Math.round((Number(n)||0)*100)/100;
+const r3=n=>Math.round((Number(n)||0)*1000)/1000;
 const num=v=>{if(typeof v==='number')return v;let s=String(v??'').trim().replace(/\s|€|\$|kr|sek|eur|usd/gi,'');if(!s)return NaN;if(s.includes(',')&&s.includes('.')){s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}else s=s.replace(',','.');return Number(s)};
 const numIn=v=>(v===''||v==null||isNaN(num(v)))?'':r2(num(v)).toFixed(2);
 const NF=new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -452,24 +538,44 @@ const longD=s=>{const d=parseD(s);return `${d.getDate()} ${MONL[d.getMonth()]} $
 const DEF_RATES={EUR:[21,9,0],SEK:[25,12,6,0],USD:[0]};
 const CURS=Object.keys(DEF_RATES);
 const SUGGEST=['Groceries','Fuel','Car','Tools','Home','Subscriptions','Eating out','Clothing','Other'];
+/* meter types: base unit kWh (el), L (water), m³ (gas); prices per kWh or per m³ */
+const MTYPES={el:{name:'Electricity',units:['kWh'],pu:'kWh'},water:{name:'Water',units:['m3','L'],pu:'m3'},gas:{name:'Gas',units:['m3'],pu:'m3'}};
+const ULAB={kWh:'kWh',m3:'m³',L:'L'},UDEC={kWh:2,m3:3,L:0};
+const DEF_METERS=()=>[{id:'m-el',name:'Electricity',type:'el'},{id:'m-water',name:'Water',type:'water'}];
+const toBase=(type,unit,v)=>type==='water'&&unit==='m3'?v*1000:v;
+const fromBase=(type,unit,v)=>type==='water'&&unit==='m3'?v/1000:v;
+const priceQty=(type,base)=>type==='water'?base/1000:base;
+const fmtNum=(v,dec)=>new Intl.NumberFormat('en-GB',{maximumFractionDigits:dec}).format(v);
+const fmtQty=(v,unit)=>`${fmtNum(v,UDEC[unit]??2)} ${ULAB[unit]||unit}`;
+const fmtIn=(v,unit)=>{const d=UDEC[unit]??2;return String(Math.round(v*10**d)/10**d)};
+const fmtPrice=(p,cur,type)=>withCur(new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:4}).format(p),false,cur)+'/'+ULAB[MTYPES[type].pu];
+const shortD=s=>{const d=parseD(s);return `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`};
+const dayDiff=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
 let toastT;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800)}
 
 /* ---------- state ---------- */
-const defSettings=()=>({categories:[],currency:'EUR',rates:clone(DEF_RATES),nextSlot:0,updatedAt:'',removed:[]});
+const defSettings=()=>({categories:[],currency:'EUR',rates:clone(DEF_RATES),nextSlot:0,updatedAt:'',removed:[],meters:DEF_METERS(),removedMeters:[]});
 function normSettings(s){
   const d=defSettings();if(!s||typeof s!=='object')return d;
   const rates={...d.rates};
   if(s.rates&&typeof s.rates==='object')for(const [k,v] of Object.entries(s.rates)){if(CURS.includes(k)&&Array.isArray(v)){const a=v.map(Number).filter(x=>isFinite(x)&&x>=0&&x<100);if(a.length)rates[k]=a}}
   const cats=Array.isArray(s.categories)?s.categories.filter(c=>c&&c.id&&c.name).map(c=>({id:String(c.id),name:String(c.name).slice(0,40),slot:Math.max(0,parseInt(c.slot)||0)})):[];
-  return {categories:cats,currency:CURS.includes(s.currency)?s.currency:'EUR',rates,nextSlot:Math.max(parseInt(s.nextSlot)||0,cats.reduce((m,c)=>Math.max(m,c.slot+1),0)),updatedAt:typeof s.updatedAt==='string'?s.updatedAt:'',removed:Array.isArray(s.removed)?s.removed.map(String):[]};
+  return {categories:cats,currency:CURS.includes(s.currency)?s.currency:'EUR',rates,nextSlot:Math.max(parseInt(s.nextSlot)||0,cats.reduce((m,c)=>Math.max(m,c.slot+1),0)),updatedAt:typeof s.updatedAt==='string'?s.updatedAt:'',removed:Array.isArray(s.removed)?s.removed.map(String):[],meters:Array.isArray(s.meters)?s.meters.filter(m=>m&&m.id&&m.name&&MTYPES[m.type]).map(m=>({id:String(m.id),name:String(m.name).slice(0,40),type:m.type})):DEF_METERS(),removedMeters:Array.isArray(s.removedMeters)?s.removedMeters.map(String):[]};
 }
 function normExp(e){
   if(!e||!e.id||!okDate(e.date))return null;
   const lines=Array.isArray(e.lines)?e.lines.map(l=>({rate:Number(l.rate)||0,excl:r2(l.excl),vat:r2(l.vat),incl:r2(l.incl)})):[];
   return {id:String(e.id),date:e.date,categoryId:String(e.categoryId||''),supplier:String(e.supplier||''),description:String(e.description||''),currency:/^[A-Z]{3}$/.test(e.currency)?e.currency:'EUR',mode:e.mode==='excl'?'excl':'incl',lines,excl:r2(e.excl),vat:r2(e.vat),incl:r2(e.incl),photoId:e.photoId?String(e.photoId):null,photoUrl:typeof e.photoUrl==='string'?e.photoUrl:null,note:String(e.note||''),source:e.source==='scan'?'scan':'manual',createdAt:String(e.createdAt||''),updatedAt:String(e.updatedAt||'')};
 }
-const S={store:null,settings:defSettings(),expenses:[],loaded:false,demo:false,lastBackup:null,persist:null,usage:null};
+function normReading(r){
+  if(!r||!r.id||!okDate(r.date)||!r.meterId)return null;
+  const v=Number(r.value),p=Number(r.prev);if(!isFinite(v)||!isFinite(p))return null;
+  const pr=r.price==null||r.price===''?null:Number(r.price);
+  return {id:String(r.id),kind:'reading',meterId:String(r.meterId),date:r.date,value:r3(v),prev:r3(p),unit:String(r.unit||''),first:!!r.first,price:pr!=null&&isFinite(pr)&&pr>=0?pr:null,currency:/^[A-Z]{3}$/.test(r.currency)?r.currency:'EUR',note:String(r.note||''),createdAt:String(r.createdAt||''),updatedAt:String(r.updatedAt||'')};
+}
+const normItem=x=>x&&x.kind==='reading'?normReading(x):normExp(x);
+const S={store:null,settings:defSettings(),expenses:[],readings:[],loaded:false,demo:false,lastBackup:null,persist:null,usage:null};
 let DEMO=null;
 const cats=()=>S.demo?DEMO.cats:S.settings.categories;
 const exps=()=>S.demo?DEMO.exps:S.expenses;
@@ -608,7 +714,7 @@ function renderList(){
 const G=Object.assign({preset:'12m',group:'maand',value:'incl',cur:null,sel:null,trend:false,total:false,from:null,to:null},(()=>{try{return JSON.parse(localStorage.getItem('kosten.grafiek')||'{}')}catch{return {}}})());
 G.sel=Array.isArray(G.sel)?G.sel:null;
 const savePrefs=()=>{try{localStorage.setItem('kosten.grafiek',JSON.stringify(G))}catch{}};
-function applyPreset(p,setGroup=true){
+function presetRange(p,dates){
   const t=new Date(),y=t.getFullYear(),m=t.getMonth();let f,to,g;
   const endM=new Date(y,m+1,0);
   if(p==='maand'){f=new Date(y,m,1);to=t;g='dag'}
@@ -616,9 +722,10 @@ function applyPreset(p,setGroup=true){
   else if(p==='12m'){f=new Date(y,m-11,1);to=endM;g='maand'}
   else if(p==='jaar'){f=new Date(y,0,1);to=endM;g='maand'}
   else if(p==='vjaar'){f=new Date(y-1,0,1);to=new Date(y-1,11,31);g='maand'}
-  else{const ds=exps().map(e=>e.date).sort();f=ds.length?parseD(ds[0]):new Date(y,m,1);const l=ds.length?parseD(ds[ds.length-1]):t;to=l>endM?l:endM;f=new Date(f.getFullYear(),f.getMonth(),1);g=(to-f)/864e5>365*4?'jaar':'maand'}
-  G.preset=p;G.from=fmtD(f);G.to=fmtD(to);if(setGroup||!G.group)G.group=g;
+  else{const ds=[...dates].sort();f=ds.length?parseD(ds[0]):new Date(y,m,1);const l=ds.length?parseD(ds[ds.length-1]):t;to=l>endM?l:endM;f=new Date(f.getFullYear(),f.getMonth(),1);g=(to-f)/864e5>365*4?'jaar':'maand'}
+  return {from:fmtD(f),to:fmtD(to),group:g};
 }
+function applyPreset(p,setGroup=true){const r=presetRange(p,exps().map(e=>e.date));G.preset=p;G.from=r.from;G.to=r.to;if(setGroup||!G.group)G.group=r.group}
 const isoWeek=d=>{const t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()+3-((t.getDay()+6)%7));const w1=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7)};
 const weekStart=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-((d.getDay()+6)%7));
 function keyOf(s,g){if(g==='dag')return s;if(g==='week')return fmtD(weekStart(parseD(s)));if(g==='maand')return s.slice(0,7)+'-01';return s.slice(0,4)+'-01-01'}
@@ -636,7 +743,6 @@ function buckets(from,to,g){
   }
   return out;
 }
-let CH={series:[],bk:[],cur:'EUR',geo:null};
 function chartModel(){
   if(!G.custom||!okDate(G.from)||!okDate(G.to))applyPreset(G.preset||'12m',false);
   let from=G.from,to=G.to;if(from>to)[from,to]=[to,from];
@@ -654,7 +760,7 @@ function chartModel(){
 }
 function niceTicks(min,max,n){const raw=(max-min)/n||1;const mag=10**Math.floor(Math.log10(raw));const f=raw/mag;const st=(f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*mag;const a=Math.floor(min/st)*st,b=Math.ceil(max/st)*st;const out=[];for(let v=a;v<=b+st/2;v+=st)out.push(Math.round(v*100)/100);return out.length>1?out:[a,a+st]}
 function renderChart(){
-  const M=chartModel();CH={...CH,...M};
+  const M=chartModel();
   $$('#g-pre .chip').forEach(b=>b.setAttribute('aria-pressed',String(!G.custom&&b.dataset.p===G.preset)));
   $$('#g-grp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===G.group)));
   $$('#g-val button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===G.value)));
@@ -680,18 +786,27 @@ function renderChart(){
     const s=sumBy(M.L);
     $('#g-tbl').innerHTML=`<thead><tr><th>Category<i class="sv b">Kategori</i></th><th>Receipts<i class="sv b">Kvitton</i></th><th>Excl. VAT<i class="sv b">Exkl. moms</i></th><th>VAT<i class="sv b">Moms</i></th><th>Incl. VAT<i class="sv b">Inkl. moms</i></th><th>Share (${L})<i class="sv b">Andel</i></th></tr></thead><tbody>${tr}</tbody><tfoot><tr><td>Total <i class="sv">Totalt</i></td><td data-l="Receipts">${s.n}</td><td data-l="Excl. VAT">${esc(money(s.excl,M.cur))}</td><td data-l="VAT">${esc(money(s.vat,M.cur))}</td><td data-l="Incl. VAT">${esc(money(s.incl,M.cur))}</td><td data-l="Share">100%</td></tr></tfoot>`;
   }else $('#g-tbl').innerHTML='';
-  drawChart();
+  if(EC){EC.m={bk:M.bk,series:M.series,tick:t=>fmtTick(t,M.cur),val:v=>money(v,M.cur),trend:!!G.trend,show:exps().length>0};EC.draw()}
 }
 const fmtTick=(v,cur)=>{const a=Math.abs(v);const t=a>=10000?new Intl.NumberFormat('en-GB',{notation:'compact',maximumFractionDigits:1}).format(a):new Intl.NumberFormat('en-GB',{maximumFractionDigits:a<10&&v%1?2:0}).format(a);return withCur(t,v<0,cur)};
-function drawChart(){
-  const s=$('#chart');const W=s.clientWidth,H=s.clientHeight;$('#tip').hidden=true;
+const fmtTickQ=(v,unit)=>{const a=Math.abs(v);const t=a>=10000?new Intl.NumberFormat('en-GB',{notation:'compact',maximumFractionDigits:1}).format(a):fmtNum(a,v%1?Math.min(3,UDEC[unit]??2):0);return `${v<0?'-':''}${t} ${ULAB[unit]||unit}`};
+/* line chart with points, used for expenses and meters */
+function LineChart(svg,tip){
+  this.s=svg;this.tip=tip;this.m={bk:[],series:[],show:false};this.geo=null;
+  const hov=ev=>{const g=this.geo;if(!g)return;const r=this.s.getBoundingClientRect();const x=ev.clientX-r.left;let i=g.n===1?0:Math.round((x-g.ml)/(g.pw/(g.n-1)));this.showTip(Math.max(0,Math.min(g.n-1,i)))};
+  svg.addEventListener('pointermove',hov);svg.addEventListener('pointerdown',hov);
+  svg.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse'){this.tip.hidden=true;const h=this.s.querySelector('.hov');if(h)h.innerHTML=''}});
+  this.ro=new ResizeObserver(()=>this.draw());this.ro.observe(svg);
+}
+LineChart.prototype.draw=function(){
+  const s=this.s;const W=s.clientWidth,H=s.clientHeight;this.tip.hidden=true;
   if(!W||!H)return;
-  const {bk,series,cur}=CH;
-  if(!series.length||!bk.length||!exps().length){s.innerHTML='';CH.geo=null;return}
+  const {bk,series,tick,trend,show}=this.m;
+  if(!show||!series.length||!bk.length){s.innerHTML='';this.geo=null;return}
   const narrow=W<520,n=bk.length;
   const vals=series.flatMap(x=>x.v);let max=Math.max(0,...vals),min=Math.min(0,...vals);if(max===min)max=min+10;
   const ticks=niceTicks(min,max,narrow?4:5);const y0=ticks[0],y1=ticks[ticks.length-1];
-  const tl=ticks.map(t=>fmtTick(t,cur));
+  const tl=ticks.map(t=>tick(t));
   const ml=Math.max(...tl.map(t=>t.length))*7.4+14;
   const direct=series.length<=4&&!narrow&&n>1;
   const mr=direct?Math.min(140,Math.max(...series.map(x=>x.name.length))*7.6+26):16;
@@ -701,7 +816,7 @@ function drawChart(){
   ticks.forEach((t,i)=>{g+=`<line class="grid${t===0?' zero':''}" x1="${ml}" x2="${W-mr}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${ml-8}" y="${Y(t)}" text-anchor="end" dominant-baseline="middle">${esc(tl[i])}</text>`});
   const step=Math.ceil(n/Math.max(1,Math.floor(pw/(narrow?56:76))));
   bk.forEach((b,i)=>{if(i%step)return;const last=i===n-1&&!direct&&n>1;g+=`<text x="${X(i)}" y="${H-8}" text-anchor="${last?'end':i===0&&n>1?'start':'middle'}">${esc(b.label)}</text>`});
-  if(G.trend&&n>2)for(const sr of series){const xs=sr.v.map((_,i)=>i),mx=(n-1)/2,my=sr.v.reduce((a,b)=>a+b,0)/n;let nu=0,de=0;xs.forEach(i=>{nu+=(i-mx)*(sr.v[i]-my);de+=(i-mx)**2});const b=de?nu/de:0,a=my-b*mx;g+=`<line class="tr" x1="${X(0)}" y1="${Y(a)}" x2="${X(n-1)}" y2="${Y(a+b*(n-1))}" style="stroke:${sr.color}"/>`}
+  if(trend&&n>2)for(const sr of series){const mx=(n-1)/2,my=sr.v.reduce((a,b)=>a+b,0)/n;let nu=0,de=0;sr.v.forEach((v,i)=>{nu+=(i-mx)*(v-my);de+=(i-mx)**2});const b=de?nu/de:0,a=my-b*mx;g+=`<line class="tr" x1="${X(0)}" y1="${Y(a)}" x2="${X(n-1)}" y2="${Y(a+b*(n-1))}" style="stroke:${sr.color}"/>`}
   for(const sr of series){if(n<2)continue;g+=`<path class="ln" d="${sr.v.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('')}" style="stroke:${sr.color}"${sr.dash?' stroke-dasharray="7 4"':''}${sr.total?' stroke-width="2.6"':''}/>`}
   if(n<=62)for(const sr of series)sr.v.forEach((v,i)=>{g+=`<circle class="pt" cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="4" style="fill:${sr.color}"/>`});
   if(direct){
@@ -710,17 +825,154 @@ function drawChart(){
     const over=lab.length?lab[lab.length-1].y-(mt+ph):0;if(over>0)lab.forEach(l=>l.y-=over);
     for(const l of lab){const x=X(n-1)+8;g+=`<line x1="${x}" x2="${x+10}" y1="${l.y}" y2="${l.y}" style="stroke:${l.sr.color};stroke-width:3"${l.sr.dash?' stroke-dasharray="4 2"':''}/><text class="dl" x="${x+15}" y="${l.y}" dominant-baseline="middle">${esc(l.sr.name)}</text>`}
   }
-  g+=`<g id="hov"></g><rect x="${ml-10}" y="${mt}" width="${pw+20}" height="${ph}" fill="transparent" pointer-events="all"/>`;
-  s.innerHTML=g;CH.geo={X,Y,ml,mt,pw,ph,n,W};
-}
-function showTip(i){
-  const g=CH.geo;if(!g)return;const x=g.X(i);
-  $('#hov').innerHTML=`<line class="xh" x1="${x}" x2="${x}" y1="${g.mt}" y2="${g.mt+g.ph}"/>`+CH.series.map(s=>`<circle class="pt" cx="${x}" cy="${g.Y(s.v[i])}" r="6" style="fill:${s.color}"/>`).join('');
-  const tip=$('#tip');const b=CH.bk[i];
-  tip.innerHTML=`<b>${esc(b.long)}</b>`+[...CH.series].sort((a,c)=>c.v[i]-a.v[i]).map(s=>`<div><i class="sw" style="background:${s.color}"></i><span>${esc(s.name)}</span><span class="n">${esc(money(s.v[i],CH.cur))}</span></div>`).join('');
+  g+=`<g class="hov"></g><rect x="${ml-10}" y="${mt}" width="${pw+20}" height="${ph}" fill="transparent" pointer-events="all"/>`;
+  s.innerHTML=g;this.geo={X,Y,ml,mt,pw,ph,n,W};
+};
+LineChart.prototype.showTip=function(i){
+  const g=this.geo;if(!g)return;const x=g.X(i);const {series,bk,val}=this.m;
+  this.s.querySelector('.hov').innerHTML=`<line class="xh" x1="${x}" x2="${x}" y1="${g.mt}" y2="${g.mt+g.ph}"/>`+series.map(s=>`<circle class="pt" cx="${x}" cy="${g.Y(s.v[i])}" r="6" style="fill:${s.color}"/>`).join('');
+  const tip=this.tip;
+  tip.innerHTML=`<b>${esc(bk[i].long)}</b>`+[...series].sort((a,c)=>c.v[i]-a.v[i]).map(s=>`<div><i class="sw" style="background:${s.color}"></i><span>${esc(s.name)}</span><span class="n">${esc(val(s.v[i]))}</span></div>`).join('');
   tip.hidden=false;const tw=tip.offsetWidth;let left=x+14;if(left+tw>g.W-4)left=x-14-tw;if(left<4)left=4;tip.style.left=left+'px';tip.style.top=g.mt+'px';
+};
+let EC=null,MC=null;
+function drawChart(){if(EC){EC.m.trend=!!G.trend;EC.draw()}}
+
+/* ---------- meters ---------- */
+const MG=Object.assign({meter:'m-el',preset:'12m',group:'maand',value:'use',wunit:'m3'},(()=>{try{return JSON.parse(localStorage.getItem('kosten.meters')||'{}')}catch{return {}}})());
+const saveMG=()=>{try{localStorage.setItem('kosten.meters',JSON.stringify(MG))}catch{}};
+const meterById=id=>S.settings.meters.find(m=>m.id===id);
+const meterColor=m=>`var(--s${(Math.max(0,S.settings.meters.indexOf(m))%8)+1})`;
+const viewUnit=m=>m.type==='water'?(MG.wunit==='L'?'L':'m3'):MTYPES[m.type].units[0];
+const byDateAsc=(a,b)=>a.date.localeCompare(b.date)||a.createdAt.localeCompare(b.createdAt);
+const meterReadings=id=>S.readings.filter(r=>r.meterId===id).sort(byDateAsc);
+/* usage of a reading is spread evenly over the days since the previous reading of the same meter */
+function spread(rs,from,to,amountOf,add){
+  for(let i=0;i<rs.length;i++){
+    const r=rs[i];const cons=r.value-r.prev;if(!(cons>0))continue;const amt=amountOf(r,cons);if(!amt)continue;
+    const p=i>0?rs[i-1]:null;const end=parseD(r.date);const start=p?parseD(p.date):null;
+    if(!start||start>=end){if(r.date>=from&&r.date<=to)add(r.date,amt);continue}
+    const days=Math.round((end-start)/864e5);const per=amt/days;
+    for(let d=1;d<=days;d++){const ds=fmtD(new Date(start.getFullYear(),start.getMonth(),start.getDate()+d));if(ds<from)continue;if(ds>to)break;add(ds,per)}
+  }
 }
-function hov(ev){const g=CH.geo;if(!g)return;const r=$('#chart').getBoundingClientRect();const x=ev.clientX-r.left;let i=g.n===1?0:Math.round((x-g.ml)/(g.pw/(g.n-1)));i=Math.max(0,Math.min(g.n-1,i));showTip(i)}
+function meterModel(){
+  const m=meterById(MG.meter);if(!m)return null;const rs=meterReadings(m.id);const u=viewUnit(m);
+  const rg=presetRange(MG.preset,rs.map(x=>x.date));const firstD=rs.length?rs[0].date:null;const from=firstD&&firstD>rg.from&&firstD<=rg.to?firstD:rg.from;const lastD=rs.length?rs[rs.length-1].date:null;const to=lastD&&lastD<rg.to&&lastD>=from?lastD:rg.to;const clipped=to!==rg.to,clipStart=from!==rg.from;
+  const bk=buckets(parseD(from),parseD(to),MG.group);const idx=new Map(bk.map((b,i)=>[b.key,i]));
+  const priced=rs.filter(x=>x.price!=null);const cur=priced.length?priced[priced.length-1].currency:S.settings.currency;
+  const use=new Array(bk.length).fill(0),cost=new Array(bk.length).fill(0);let mixed=false;
+  spread(rs,from,to,(x,c)=>c,(d,a)=>{const i=idx.get(keyOf(d,MG.group));if(i!=null)use[i]+=a});
+  spread(rs,from,to,(x,c)=>{if(x.price==null)return 0;if(x.currency!==cur){mixed=true;return 0}return priceQty(m.type,c)*x.price},(d,a)=>{const i=idx.get(keyOf(d,MG.group));if(i!=null)cost[i]+=a});
+  return {m,rs,u,from,to,bk,use:use.map(v=>r3(fromBase(m.type,u,v))),cost:cost.map(r2),cur,mixed,hasPrice:priced.length>0,clipped,clipStart,n:rs.filter(x=>x.date>=from&&x.date<=to).length};
+}
+function renderMeters(){
+  const ms=S.settings.meters;if(!ms.some(m=>m.id===MG.meter))MG.meter=ms[0]?ms[0].id:'';
+  $('#m-cards').innerHTML=ms.map(m=>{
+    const rs=meterReadings(m.id),last=rs[rs.length-1],u=viewUnit(m),pv=rs[rs.length-2];const tn=MTYPES[m.type].name;
+    let per='Start value';if(last&&pv&&!last.first){const days=dayDiff(pv.date,last.date),c=last.value-last.prev;per=`Last period: ${fmtQty(fromBase(m.type,u,c),u)} in ${days} day${days===1?'':'s'}${days>0?`, ${fmtQty(fromBase(m.type,u,c/days),u)}/day`:''}`}
+    return `<button type="button" class="mcard" data-m="${esc(m.id)}" aria-pressed="${m.id===MG.meter}"><span class="mc-h"><i class="sw" style="background:${meterColor(m)}"></i><b>${esc(m.name)}</b>${tn.toLowerCase()!==m.name.toLowerCase()?`<small>${esc(tn)}</small>`:''}</span>${last?`<span class="mc-v">${esc(fmtQty(fromBase(m.type,u,last.value),u))}</span><small>Last reading ${esc(shortD(last.date))}</small><small>${esc(per)}</small>`:'<small>No readings yet</small>'}</button>`;
+  }).join('')||'<p class="hint">No meters. Add one in Settings.</p>';
+  const M=meterModel();
+  $$('#mg-pre .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===MG.preset)));
+  $$('#mg-grp button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===MG.group)));
+  $$('#mg-val button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===MG.value)));
+  $$('#mg-unit button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.u===MG.wunit)));
+  $('#mg-unit-w').hidden=!M||M.m.type!=='water';
+  const em=$('#mg-empty');
+  if(!M){$('#mg-title').textContent='';$('#mg-sub').textContent='';$('#m-tbl').innerHTML='';em.hidden=true;if(MC){MC.m={bk:[],series:[],show:false};MC.draw()}return}
+  const {m,rs,u,cur}=M;const tu=M.use.reduce((a,b)=>a+b,0),tc=M.cost.reduce((a,b)=>a+b,0);
+  $('#mg-title').textContent=MG.value==='cost'?`${money(tc,cur)} for ${m.name.toLowerCase()}`:`${fmtQty(tu,u)} ${m.name.toLowerCase()} used`;
+  let sub=`${longD(M.from)}${M.clipStart?' (first reading)':''} to ${longD(M.to)}${M.clipped?' (last reading)':''}, ${M.n} reading${M.n===1?'':'s'}.`;
+  if(MG.value==='use'&&M.hasPrice)sub+=` Cost ${money(tc,cur)} where a price was entered.`;
+  if(MG.value==='cost'&&!M.hasPrice)sub+=' No prices entered yet.';
+  if(M.mixed)sub+=' Readings priced in another currency are left out.';
+  $('#mg-sub').textContent=sub;
+  if(!rs.length){em.hidden=false;em.innerHTML=`<span>No readings for ${esc(m.name)} yet.</span><button type="button" class="btn sm" data-addreading>+ Reading <i class="sv">Avläsning</i></button>`}
+  else em.hidden=true;
+  if(MC){MC.m={bk:M.bk,series:[{name:m.name,color:meterColor(m),v:MG.value==='cost'?M.cost:M.use}],tick:MG.value==='cost'?t=>fmtTick(t,cur):t=>fmtTickQ(t,u),val:MG.value==='cost'?v=>money(v,cur):v=>fmtQty(v,u),trend:false,show:rs.length>0};MC.draw()}
+  if(rs.length){
+    const rows=[...rs].reverse().slice(0,300).map(x=>{const i=rs.indexOf(x),p=i>0?rs[i-1]:null;const cons=x.value-x.prev;const days=p&&!x.first?dayDiff(p.date,x.date):0;const c=x.price!=null?priceQty(m.type,cons)*x.price:null;
+      return `<tr class="rrow" data-rid="${esc(x.id)}"><td>${esc(shortD(x.date))}${x.first?' <small>(start)</small>':''}</td><td data-l="Reading">${esc(fmtQty(fromBase(m.type,u,x.value),u))}</td><td data-l="Usage">${x.first?'–':esc(fmtQty(fromBase(m.type,u,cons),u))}</td><td data-l="Days">${days||'–'}</td><td data-l="Per day">${days&&cons>0?esc(fmtQty(fromBase(m.type,u,cons/days),u)):'–'}</td><td data-l="Price">${x.price!=null?esc(fmtPrice(x.price,x.currency,m.type)):'–'}</td><td data-l="Cost">${c!=null?esc(money(c,x.currency)):'–'}</td></tr>`}).join('');
+    $('#m-tbl').innerHTML=`<thead><tr><th>Date<i class="sv b">Datum</i></th><th>Reading<i class="sv b">Ställning</i></th><th>Usage<i class="sv b">Förbrukning</i></th><th>Days<i class="sv b">Dagar</i></th><th>Per day<i class="sv b">Per dag</i></th><th>Price<i class="sv b">Pris</i></th><th>Cost<i class="sv b">Kostnad</i></th></tr></thead><tbody>${rows}</tbody>`;
+  }else $('#m-tbl').innerHTML='';
+}
+
+/* reading form */
+let R=null;
+const wunitPref=()=>{try{return localStorage.getItem('kosten.wunit')==='L'?'L':'m3'}catch{return 'm3'}};
+const defUnit=m=>m.type==='water'?wunitPref():MTYPES[m.type].units[0];
+function rMeter(){return meterById(R.meterId)}
+function renderRUnits(){const m=rMeter();const us=MTYPES[m.type].units;$('#r-unit').innerHTML=us.map(u=>`<button type="button" data-u="${u}" aria-pressed="${u===R.unit}">${ULAB[u]}</button>`).join('');$('#r-unit').hidden=us.length<2;
+  $('#r-plabel').innerHTML=`Price per ${ULAB[MTYPES[m.type].pu]} <i class="sv">Pris per ${ULAB[MTYPES[m.type].pu]}</i>`;
+  const pr=meterReadings(m.id).filter(x=>x.price!=null&&x.id!==R.id).pop();const b=$('#r-last');b.hidden=!pr;if(pr){R.lastPrice=pr;b.innerHTML=`Use last price: ${esc(fmtPrice(pr.price,pr.currency,m.type))} <i class="sv">Senaste pris</i>`}}
+function findLast(){const d=$('#r-date').value;return meterReadings(R.meterId).filter(x=>x.id!==R.id&&x.date<=d).pop()||null}
+function prefillPrev(){
+  R.last=findLast();if(R.prevEdited)return;
+  const m=rMeter();
+  if(R.last){$('#r-first').checked=false;$('#r-prev').value=fmtIn(fromBase(m.type,R.unit,R.last.value),R.unit)}
+  else $('#r-first').checked=true;
+  syncFirst();
+}
+function syncFirst(){const f=$('#r-first').checked,p=$('#r-prev');p.disabled=f;if(f)p.value=$('#r-cur').value}
+function calcR(){
+  const m=rMeter();R.last=findLast();
+  const cur=num($('#r-cur').value),prev=num($('#r-prev').value),first=$('#r-first').checked;
+  const ok=!isNaN(cur)&&!isNaN(prev);const cons=ok?cur-prev:NaN;
+  let hint='';
+  if(R.last){const days=dayDiff(R.last.date,$('#r-date').value);hint=`Previous saved reading: ${fmtQty(fromBase(m.type,R.unit,R.last.value),R.unit)} on ${shortD(R.last.date)}${days>0?` (${days} day${days===1?'':'s'} earlier)`:''}.`;
+    if(!first&&!isNaN(prev)&&Math.abs(toBase(m.type,R.unit,prev)-R.last.value)>1e-6)hint+=' The previous reading you entered differs from it (meter replaced?).'}
+  else hint='No earlier reading for this meter. This reading becomes the start value; usage is 0.';
+  if(first&&R.last)hint+=' Marked as start value: usage is 0.';
+  $('#r-hint').textContent=hint;
+  $('#r-use').textContent=ok?fmtQty(cons,R.unit):'–';
+  const days=R.last&&!first?dayDiff(R.last.date,$('#r-date').value):0;
+  $('#r-day').textContent=ok&&days>0&&cons>=0?fmtQty(cons/days,R.unit):'–';
+  const price=num($('#r-price').value),cc=$('#r-curc').value;
+  $('#r-cost').textContent=ok&&!isNaN(price)&&cons>=0?money(priceQty(m.type,toBase(m.type,R.unit,cons))*price,cc):'–';
+}
+function openReading(rd,meterId){
+  if(S.demo)setDemo(false);
+  const e=rd?clone(rd):null;const m=meterById(e?e.meterId:(meterId||MG.meter))||S.settings.meters[0];
+  if(!m){toast('Add a meter in Settings first.');return}
+  R={id:e?e.id:null,meterId:m.id,createdAt:e?e.createdAt:'',prevEdited:!!e,delArm:false,last:null,lastPrice:null};
+  R.unit=e&&MTYPES[m.type].units.includes(e.unit)?e.unit:defUnit(m);
+  $('#r-meter').innerHTML=S.settings.meters.map(x=>`<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');$('#r-meter').value=m.id;
+  $('#r-curc').innerHTML=[...new Set([...CURS,e?e.currency:S.settings.currency])].map(c=>`<option>${esc(c)}</option>`).join('');$('#r-curc').value=e?e.currency:S.settings.currency;
+  $('#r-title').innerHTML=e?'Edit meter reading <i class="sv">Redigera mätarställning</i>':'New meter reading <i class="sv">Ny mätarställning</i>';
+  $('#r-date').value=e?e.date:todayStr();
+  $('#r-cur').value=e?fmtIn(fromBase(m.type,R.unit,e.value),R.unit):'';
+  $('#r-prev').value=e?fmtIn(fromBase(m.type,R.unit,e.prev),R.unit):'';
+  $('#r-first').checked=e?e.first:false;
+  $('#r-price').value=e&&e.price!=null?String(e.price):'';$('#r-note').value=e?e.note:'';
+  $('#r-del').hidden=!e;$('#r-del').innerHTML=DEL_HTML;$('#r-err').textContent='';
+  renderRUnits();if(e)syncFirst();else prefillPrev();calcR();
+  $('#rsheet').hidden=false;document.body.classList.add('lock');
+  setTimeout(()=>$('#r-cur').focus(),50);
+}
+function closeReading(){R=null;$('#rsheet').hidden=true;document.body.classList.remove('lock')}
+async function saveReading(){
+  if(!R)return;const err=$('#r-err');err.textContent='';const m=rMeter();
+  if(!S.loaded){err.textContent='Data is still loading. Try again in a moment.';return}
+  const date=$('#r-date').value;if(!okDate(date)){err.textContent='Enter a valid date.';return}
+  const cur=num($('#r-cur').value);if(isNaN(cur)||cur<0){err.textContent='Enter the current meter reading.';return}
+  const first=$('#r-first').checked;const prev=first?cur:num($('#r-prev').value);
+  if(isNaN(prev)||prev<0){err.textContent='Enter the previous reading, or tick "First reading".';return}
+  if(cur<prev){err.textContent='The current reading is lower than the previous one. If the meter was replaced, enter the start value of the new meter as previous reading.';return}
+  const ptxt=$('#r-price').value.trim();const price=ptxt===''?null:num(ptxt);
+  if(price!==null&&(isNaN(price)||price<0)){err.textContent='The price is not a valid number.';return}
+  const now=new Date().toISOString();
+  const doc={id:R.id||'r'+uid(),kind:'reading',meterId:m.id,date,value:r3(toBase(m.type,R.unit,cur)),prev:r3(toBase(m.type,R.unit,prev)),unit:R.unit,first,price,currency:$('#r-curc').value,note:$('#r-note').value.trim(),createdAt:R.createdAt||now,updatedAt:now};
+  const btn=$('#r-save');btn.disabled=true;
+  try{await S.store.saveExpense(doc);Sync.mark('exp',doc.id,doc.updatedAt);MG.meter=m.id;saveMG();closeReading();toast('Reading saved');askPersist()}
+  catch{err.textContent='Saving failed. Please try again.'}
+  finally{btn.disabled=false}
+}
+async function deleteReading(){
+  if(!R||!R.id)return;const b=$('#r-del');
+  if(!R.delArm){R.delArm=true;b.textContent='Sure? Tap again';setTimeout(()=>{if(R&&R.delArm){R.delArm=false;b.innerHTML=DEL_HTML}},4000);return}
+  try{const id=R.id;await S.store.deleteExpense(id);Sync.mark('del',id);closeReading();toast('Reading deleted')}catch{$('#r-err').textContent='Deleting failed.'}
+}
 
 /* ---------- settings ---------- */
 function renderStoreInfo(){
@@ -732,10 +984,12 @@ function renderStoreInfo(){
   el.textContent=Sync.on()?`Everything is stored in this browser on this device, including photos, and synced with the Expenses folder in your Google Drive.${mb}${p}`:`Everything is stored in this browser on this device, including photos. Nothing goes over the internet.${mb}${p} Clearing browser data also deletes your records, so make regular backups or link Google Drive.`;
 }
 function renderSettings(){
-  const a=document.activeElement;if(a&&a.matches('#s-cats input,#s-rates input,#s-cur'))return;
+  const a=document.activeElement;if(a&&a.matches('#s-cats input,#s-meters input,#s-rates input,#s-cur'))return;
   const counts={};for(const e of S.expenses)counts[e.categoryId]=(counts[e.categoryId]||0)+1;
   const cs=S.settings.categories;
   $('#s-cats').innerHTML=cs.length?cs.map(c=>`<li><i class="sw" style="background:${catColor(c)}"></i><input value="${esc(c.name)}" data-id="${esc(c.id)}" maxlength="40" aria-label="Category name"><small>${counts[c.id]||0} ${(counts[c.id]||0)===1?'receipt':'receipts'}</small><button type="button" class="icon-btn" data-del="${esc(c.id)}" ${counts[c.id]?'disabled title="In use"':''} aria-label="Delete ${esc(c.name)}"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></li>`).join(''):'<li class="hint" style="display:block">No categories yet. Add one here, or create them while entering an expense.</li>';
+  const rc={};for(const r of S.readings)rc[r.meterId]=(rc[r.meterId]||0)+1;
+  $('#s-meters').innerHTML=S.settings.meters.map(m=>`<li><i class="sw" style="background:${meterColor(m)}"></i><input value="${esc(m.name)}" data-mid="${esc(m.id)}" maxlength="40" aria-label="Meter name"><small>${esc(m.type==='el'?'kWh':m.type==='water'?'m³ / L':'m³')}, ${rc[m.id]||0} reading${(rc[m.id]||0)===1?'':'s'}</small><button type="button" class="icon-btn" data-mdel="${esc(m.id)}" ${rc[m.id]?'disabled title="Has readings"':''} aria-label="Delete ${esc(m.name)}"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button></li>`).join('')||'<li class="hint" style="display:block">No meters.</li>';
   const curs=[...CURS];
   $('#s-cur').innerHTML=curs.map(c=>`<option ${c===S.settings.currency?'selected':''}>${esc(c)}</option>`).join('');
   $('#s-rates').innerHTML=curs.map(c=>`<b>${esc(c)}</b><input data-cur="${esc(c)}" value="${esc(ratesFor(c).join(', '))}" inputmode="decimal" aria-label="VAT rates ${esc(c)}">`).join('');
@@ -832,6 +1086,13 @@ function csv(){
   const rows=sortExp(S.expenses).reverse().map(e=>{const c=S.settings.categories.find(x=>x.id===e.categoryId);return [e.date,c?c.name:'',e.supplier,e.description,e.currency,n(e.excl),n(e.vat),n(e.incl),e.lines.map(l=>`${String(l.rate).replace('.',',')}%: ${n(l.vat)}`).join(' | '),e.source==='scan'?'scanned':'manual',e.photoId?'yes':'no',e.note]});
   return '﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n');
 }
+function rcsv(){
+  const q=v=>{v=String(v??'');if(/^[=+@]/.test(v))v="'"+v;return /[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};const n=(v,d)=>(Number(v)||0).toFixed(d).replace('.',',');
+  const head=['Date','Meter','Type','Reading','Previous reading','Usage','Unit','Start value','Price per unit','Price unit','Currency','Cost','Note'];const rows=[];
+  for(const m of S.settings.meters){const u=m.type==='el'?'kWh':'m3';const d=UDEC[u];for(const r of meterReadings(m.id)){const cons=r.value-r.prev;const c=r.price!=null?priceQty(m.type,cons)*r.price:null;
+    rows.push([r.date,m.name,MTYPES[m.type].name,n(fromBase(m.type,u,r.value),d),n(fromBase(m.type,u,r.prev),d),n(fromBase(m.type,u,cons),d),ULAB[u],r.first?'yes':'no',r.price!=null?String(r.price).replace('.',','):'',ULAB[MTYPES[m.type].pu],r.currency,c!=null?n(c,2):'',r.note])}}
+  return '﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n');
+}
 function saveFile(name,data,type){
   try{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);return 'File saved to your downloads.'}
   catch{return 'Saving the file failed.'}
@@ -842,7 +1103,7 @@ async function makeBackup(){
   const m=$('#x-msg');m.textContent='Making backup…';
   try{
     const photos={};for(const e of S.expenses){if(!e.photoId||photos[e.photoId])continue;const b=await S.store.photoBlob(e.photoId);if(b)photos[e.photoId]=await blobToData(b)}
-    const data=JSON.stringify({app:'kostenadministratie',versie:1,export:new Date().toISOString(),settings:S.settings,expenses:S.expenses,photos});
+    const data=JSON.stringify({app:'kostenadministratie',versie:2,export:new Date().toISOString(),settings:S.settings,expenses:S.expenses,readings:S.readings,photos});
     const msg=saveFile(`expenses-backup-${todayStr()}.json`,data,'application/json');
     S.lastBackup=todayStr();try{localStorage.setItem('kosten.backup',S.lastBackup)}catch{}
     m.textContent=`${msg} ${S.expenses.length} expense${S.expenses.length===1?'':'s'} and ${Object.keys(photos).length} photo${Object.keys(photos).length===1?'':'s'}, ${data.length<1048576?Math.max(1,Math.round(data.length/1024))+' kB':(data.length/1048576).toLocaleString('en-GB',{maximumFractionDigits:1})+' MB'}.`;renderStart();
@@ -855,6 +1116,7 @@ async function restoreBackup(file){
     const inS=normSettings(j.settings);const s=clone(S.settings);const map={};
     for(const c of inS.categories){let ex=s.categories.find(x=>x.id===c.id)||s.categories.find(x=>x.name.toLowerCase()===c.name.toLowerCase());if(!ex){ex={id:c.id,name:c.name,slot:s.nextSlot++};s.categories.push(ex)}map[c.id]=ex.id}
     for(const [k,v] of Object.entries(inS.rates))if(!s.rates[k])s.rates[k]=v;
+    for(const mt of inS.meters)if(!s.meters.some(x=>x.id===mt.id)&&!s.removedMeters.includes(mt.id))s.meters.push(mt);
     const photos=j.photos&&typeof j.photos==='object'?j.photos:{};const have=new Map(S.expenses.map(e=>[e.id,e]));const list=[],pb=[];let skip=0,nophoto=0;
     for(const raw of j.expenses){
       const e=normExp(raw);if(!e){skip++;continue}
@@ -863,8 +1125,10 @@ async function restoreBackup(file){
       if(e.photoId){const d=photos[e.photoId];if(typeof d==='string'&&/^data:image\//.test(d))pb.push([e.photoId,dataToBlob(d)]);else if(!(cur&&cur.photoId===e.photoId)){e.photoId=null;nophoto++}}
       e.photoUrl=null;list.push(e);
     }
+    const haveR=new Map(S.readings.map(r=>[r.id,r]));let nr=0;
+    for(const raw of Array.isArray(j.readings)?j.readings:[]){const r=normReading(raw);if(!r){skip++;continue}const c=haveR.get(r.id);if(c&&c.updatedAt>=r.updatedAt){skip++;continue}list.push(r);nr++}
     await S.store.importAll(s,list,pb);for(const e of list)Sync.mark('exp',e.id,e.updatedAt);if(list.length)Sync.mark('settings');
-    m.textContent=`Restored: ${list.length} expense${list.length===1?'':'s'} and ${pb.length} photo${pb.length===1?'':'s'}.${skip?` ${skip} skipped (already present or invalid).`:''}${nophoto?` ${nophoto} without a photo in the backup.`:''}`;
+    m.textContent=`Restored: ${list.length-nr} expense${list.length-nr===1?'':'s'}, ${nr} meter reading${nr===1?'':'s'} and ${pb.length} photo${pb.length===1?'':'s'}.${skip?` ${skip} skipped (already present or invalid).`:''}${nophoto?` ${nophoto} without a photo in the backup.`:''}`;
     askPersist();
   }catch{m.textContent='This file is not a valid backup of this app.'}
 }
@@ -894,15 +1158,16 @@ const Sync={st:{url:'',key:'',rev:0,lastSync:null,dirty:{},deleted:{},settingsDi
     this.busy=true;this.set('busy');
     try{
       const dirty=Object.assign({},this.st.dirty),deleted=Object.assign({},this.st.deleted),sDirty=this.st.settingsDirty,sAt=S.settings.updatedAt;
-      const changes=Object.keys(dirty).map(id=>S.expenses.find(e=>e.id===id)).filter(Boolean);
+      const all=new Map([...S.expenses,...S.readings].map(x=>[x.id,x]));const changes=Object.keys(dirty).map(id=>all.get(id)).filter(Boolean);
       const res=await this.call({action:'sync',since:this.st.rev,changes,deletes:Object.entries(deleted).map(([id,at])=>({id,at})),settings:sDirty?S.settings:null});
       for(const id in dirty)if(this.st.dirty[id]===dirty[id])delete this.st.dirty[id];
       for(const id in deleted)if(this.st.deleted[id]===deleted[id])delete this.st.deleted[id];
       if(sDirty&&S.settings.updatedAt===sAt)this.st.settingsDirty=false;
-      const local=new Map(S.expenses.map(e=>[e.id,e]));
-      const ups=(res.changes||[]).map(normExp).filter(x=>x&&!this.st.dirty[x.id]&&!this.st.deleted[x.id]&&(!local.has(x.id)||x.updatedAt>local.get(x.id).updatedAt));
+      const local=new Map([...S.expenses,...S.readings].map(e=>[e.id,e]));
+      const ups=(res.changes||[]).map(normItem).filter(x=>x&&!this.st.dirty[x.id]&&!this.st.deleted[x.id]&&(!local.has(x.id)||x.updatedAt>local.get(x.id).updatedAt));
       const dels=(res.deletes||[]).map(d=>String(d.id)).filter(id=>local.has(id)&&!this.st.dirty[id]);
       const ns=res.settings&&!this.st.settingsDirty?normSettings(res.settings):null;
+      if(ns){const rm=new Set([...ns.removedMeters,...S.settings.removedMeters]);const ids=new Set(ns.meters.map(x=>x.id));for(const x of S.settings.meters)if(!ids.has(x.id)&&!rm.has(x.id)){ns.meters.push(x);this.st.settingsDirty=true}ns.meters=ns.meters.filter(x=>!rm.has(x.id));ns.removedMeters=[...rm]}
       const sCh=ns&&JSON.stringify(ns)!==JSON.stringify(S.settings);
       if(ups.length||dels.length||sCh)await S.store.applyRemote(sCh?ns:null,ups,dels);
       this.st.rev=Number(res.rev)||0;this.st.lastSync=new Date().toISOString();await this.save();
@@ -951,9 +1216,9 @@ async function linkDrive(){
       if(Object.keys(ids).length){const now=new Date().toISOString();s.updatedAt=now;const list=S.expenses.filter(e=>ids[e.categoryId]).map(e=>Object.assign(clone(e),{categoryId:ids[e.categoryId],updatedAt:now}));await S.store.importAll(s,list,[])}
     }
     Sync.st=Object.assign(Sync.st,{rev:0,lastSync:null,dirty:{},deleted:{},settingsDirty:true,name});
-    for(const e of S.expenses)Sync.st.dirty[e.id]=e.updatedAt;
+    for(const e of [...S.expenses,...S.readings])Sync.st.dirty[e.id]=e.updatedAt;
     await Sync.save();$('#d-code').value='';Sync.state='ok';m.textContent='';
-    toast(`Linked. Expenses in Drive: ${r.aantal}.`);Sync.run();
+    toast(`Linked. Items in Drive: ${r.aantal}.`);Sync.run();
   }catch(x){Sync.st=prev;if(!prev.key)Sync.st.url=url;m.textContent='Linking failed: '+(x&&x.message||x)}
   finally{btn.disabled=false;renderDrive();paintStatus();renderStoreInfo()}
 }
@@ -981,9 +1246,9 @@ async function unlinkDrive(){
 }
 
 /* ---------- render all + routing ---------- */
-function render(){renderStart();renderList();renderChart();renderSettings();if(F)renderCatSelect()}
-const VIEWS=['start','uitgaven','grafiek','instellingen'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'start';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));window.scrollTo(0,0);if(v==='grafiek')requestAnimationFrame(drawChart)}
+function render(){renderStart();renderList();renderChart();renderMeters();renderSettings();if(F)renderCatSelect()}
+const VIEWS=['start','uitgaven','grafiek','meters','instellingen'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'start';VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));window.scrollTo(0,0);if(v==='grafiek')requestAnimationFrame(drawChart);if(v==='meters')requestAnimationFrame(()=>MC&&MC.draw())}
 
 /* ---------- events ---------- */
 addEventListener('hashchange',route);
@@ -991,6 +1256,28 @@ const fileIn=id=>$(id).addEventListener('change',ev=>{const f=ev.target.files&&e
 ['#s-cam','#s-gal','#f-cam','#f-gal'].forEach(fileIn);
 $$('label[role=button]').forEach(l=>l.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();l.click()}}));
 $('#a-man').addEventListener('click',()=>openForm(null));
+$('#a-meter').addEventListener('click',()=>openReading(null));
+$('#m-add').addEventListener('click',()=>openReading(null,MG.meter));
+$('#m-cards').addEventListener('click',ev=>{const b=ev.target.closest('[data-m]');if(!b)return;MG.meter=b.dataset.m;saveMG();renderMeters()});
+$('#mg-pre').addEventListener('click',ev=>{const b=ev.target.closest('[data-p]');if(!b)return;MG.preset=b.dataset.p;const m=meterById(MG.meter);MG.group=presetRange(MG.preset,m?meterReadings(m.id).map(x=>x.date):[]).group;if(MG.group==='dag')MG.group='maand';saveMG();renderMeters()});
+$('#mg-grp').addEventListener('click',ev=>{const b=ev.target.closest('[data-g]');if(!b)return;MG.group=b.dataset.g;saveMG();renderMeters()});
+$('#mg-val').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b)return;MG.value=b.dataset.k;saveMG();renderMeters()});
+$('#mg-unit').addEventListener('click',ev=>{const b=ev.target.closest('[data-u]');if(!b)return;MG.wunit=b.dataset.u;saveMG();renderMeters()});
+$('#m-tbl').addEventListener('click',ev=>{const tr=ev.target.closest('[data-rid]');if(!tr)return;const r=S.readings.find(x=>x.id===tr.dataset.rid);if(r)openReading(r)});
+$('#mg-empty').addEventListener('click',ev=>{if(ev.target.closest('[data-addreading]'))openReading(null,MG.meter)});
+// reading form
+$('#rfrm').addEventListener('submit',ev=>{ev.preventDefault();saveReading()});
+$('#r-close').addEventListener('click',closeReading);$('#r-cancel').addEventListener('click',closeReading);$('#r-del').addEventListener('click',deleteReading);
+$('#r-meter').addEventListener('change',ev=>{R.meterId=ev.target.value;R.unit=defUnit(rMeter());R.prevEdited=false;renderRUnits();prefillPrev();calcR()});
+$('#r-date').addEventListener('change',()=>{if(!R.id&&!R.prevEdited)prefillPrev();calcR()});
+$('#r-unit').addEventListener('click',ev=>{const b=ev.target.closest('[data-u]');if(!b||b.dataset.u===R.unit)return;const m=rMeter();
+  for(const id of ['#r-cur','#r-prev']){const v=num($(id).value);if(!isNaN(v))$(id).value=fmtIn(fromBase(m.type,b.dataset.u,toBase(m.type,R.unit,v)),b.dataset.u)}
+  R.unit=b.dataset.u;if(m.type==='water'){try{localStorage.setItem('kosten.wunit',R.unit)}catch{}}renderRUnits();calcR()});
+$('#r-cur').addEventListener('input',()=>{if($('#r-first').checked)$('#r-prev').value=$('#r-cur').value;calcR()});
+$('#r-prev').addEventListener('input',()=>{R.prevEdited=true;calcR()});
+$('#r-first').addEventListener('change',()=>{const m=rMeter();if(!$('#r-first').checked){R.last=findLast();if(R.last)$('#r-prev').value=fmtIn(fromBase(m.type,R.unit,R.last.value),R.unit)}syncFirst();calcR()});
+$('#r-price').addEventListener('input',calcR);$('#r-curc').addEventListener('change',calcR);
+$('#r-last').addEventListener('click',()=>{if(!R.lastPrice)return;$('#r-price').value=String(R.lastPrice.price);$('#r-curc').value=R.lastPrice.currency;calcR()});
 document.addEventListener('click',ev=>{
   const it=ev.target.closest('.item');if(it){if(S.demo){toast('This is a sample entry.');return}const e=S.expenses.find(x=>x.id===it.dataset.id);if(e)openForm(e);return}
   if(ev.target.closest('[data-demo]')){setDemo(true);return}
@@ -1009,8 +1296,7 @@ $('#g-trend').addEventListener('change',ev=>{G.trend=ev.target.checked;savePrefs
 $('#g-cats').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b)return;const id=b.dataset.c;if(id==='__t'){G.total=!G.total}else{const cur=G.sel||cats().map(c=>c.id).slice(0,8);if(cur.includes(id))G.sel=cur.filter(x=>x!==id);else{if(cur.length>=8){toast('Up to 8 categories at a time.');return}G.sel=[...cur,id]}}savePrefs();renderChart()});
 $('#g-all').addEventListener('click',()=>{G.sel=cats().map(c=>c.id).slice(0,8);if(cats().length>8)toast('The first 8 categories are selected.');savePrefs();renderChart()});
 $('#g-none').addEventListener('click',()=>{G.sel=[];G.total=false;savePrefs();renderChart()});
-const svg=$('#chart');svg.addEventListener('pointermove',hov);svg.addEventListener('pointerdown',hov);svg.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse'){$('#tip').hidden=true;const h=$('#hov');if(h)h.innerHTML=''}});
-const chartRO=new ResizeObserver(()=>drawChart());chartRO.observe(svg);
+EC=new LineChart($('#chart'),$('#tip'));MC=new LineChart($('#mchart'),$('#mtip'));
 // settings
 $('#s-cats').addEventListener('change',ev=>{const i=ev.target.closest('input[data-id]');if(!i)return;const name=i.value.trim().slice(0,40);const s=clone(S.settings);const c=s.categories.find(x=>x.id===i.dataset.id);if(!c)return;if(!name||s.categories.some(x=>x.id!==c.id&&x.name.toLowerCase()===name.toLowerCase())){i.value=c.name;toast(name?'That name already exists.':'The name cannot be empty.');return}c.name=name;S.settings=s;persistSettings(s);i.blur();render()});
 $('#s-cats').addEventListener('click',ev=>{const b=ev.target.closest('[data-del]');if(!b||b.disabled)return;if(!b.classList.contains('arm')){b.classList.add('arm');b.setAttribute('aria-label','Tap again to delete');toast('Tap again to delete');setTimeout(()=>b.classList.remove('arm'),4000);return}const s=clone(S.settings);s.categories=s.categories.filter(c=>c.id!==b.dataset.del);s.removed=[...new Set([...(s.removed||[]),b.dataset.del])];S.settings=s;if(G.sel)G.sel=G.sel.filter(x=>x!==b.dataset.del);persistSettings(s);render()});
@@ -1020,6 +1306,10 @@ $('#s-cur').addEventListener('change',ev=>{const s=clone(S.settings);s.currency=
 $('#s-rates').addEventListener('change',ev=>{const i=ev.target.closest('[data-cur]');if(!i)return;let tk=i.value.trim().split(/\s*[;|]\s*|\s*,\s+|\s+/).filter(Boolean);if(tk.length===1&&(tk[0].match(/,/g)||[]).length>1)tk=tk[0].split(',');const a=tk.map(x=>num(x)).filter(x=>isFinite(x)&&x>=0&&x<100);const s=clone(S.settings);if(a.length)s.rates[i.dataset.cur]=[...new Set(a)];S.settings=s;persistSettings(s);i.blur();render()});
 $('#x-csv').addEventListener('click',()=>{if(!S.expenses.length){$('#x-msg').textContent='Nothing to export yet.';return}$('#x-msg').textContent=saveFile(`expenses-${todayStr()}.csv`,csv(),'text/csv;charset=utf-8')});
 $('#x-json').addEventListener('click',makeBackup);
+$('#x-rcsv').addEventListener('click',()=>{if(!S.readings.length){$('#x-msg').textContent='No meter readings yet.';return}$('#x-msg').textContent=saveFile(`meter-readings-${todayStr()}.csv`,rcsv(),'text/csv;charset=utf-8')});
+$('#s-meters').addEventListener('change',ev=>{const i=ev.target.closest('input[data-mid]');if(!i)return;const name=i.value.trim().slice(0,40);const s=clone(S.settings);const m=s.meters.find(x=>x.id===i.dataset.mid);if(!m)return;if(!name){i.value=m.name;toast('The name cannot be empty.');return}m.name=name;S.settings=s;persistSettings(s);i.blur();render()});
+$('#s-meters').addEventListener('click',ev=>{const b=ev.target.closest('[data-mdel]');if(!b||b.disabled)return;if(!b.classList.contains('arm')){b.classList.add('arm');toast('Tap again to delete');setTimeout(()=>b.classList.remove('arm'),4000);return}const s=clone(S.settings);s.meters=s.meters.filter(m=>m.id!==b.dataset.mdel);s.removedMeters=[...new Set([...(s.removedMeters||[]),b.dataset.mdel])];S.settings=s;persistSettings(s);render()});
+$('#s-addmeter').addEventListener('click',()=>{const i=$('#s-newmeter');const name=i.value.trim().slice(0,40);if(!name){i.focus();return}if(!S.loaded){toast('Please wait, data is loading.');return}const s=clone(S.settings);s.meters.push({id:'m'+uid(),name,type:$('#s-mtype').value});S.settings=s;i.value='';persistSettings(s);render();toast('Meter added')});
 $('#d-link').addEventListener('click',linkDrive);
 $('#d-sync').addEventListener('click',()=>Sync.run());
 $('#d-pair').addEventListener('click',showPairCode);
@@ -1063,13 +1353,13 @@ $('#rows').addEventListener('click',ev=>{const b=ev.target.closest('.r-del');if(
 $('#f-nophoto').addEventListener('click',()=>{if(F.objUrl)URL.revokeObjectURL(F.objUrl);F.objUrl=null;F.photoBlob=null;F.photoId=null;F.photoUrl=null;showPhoto(null);note('');photoBtns()});
 $('#ph-img').addEventListener('click',()=>{$('#lb-img').src=$('#ph-img').src;$('#lb').hidden=false});
 $('#lb').addEventListener('click',()=>{$('#lb').hidden=true});
-addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!$('#lb').hidden)$('#lb').hidden=true;else if(F)closeForm()});
+addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(!$('#lb').hidden)$('#lb').hidden=true;else if(F)closeForm();else if(R)closeReading()});
 
 /* ---------- boot ---------- */
 async function boot(){
   try{S.lastBackup=localStorage.getItem('kosten.backup')}catch{}
   route();render();
-  const onData=(st,e)=>{S.settings=normSettings(st);S.expenses=(e||[]).map(normExp).filter(Boolean);S.loaded=true;render()};
+  const onData=(st,e)=>{S.settings=normSettings(st);const items=(e||[]).map(normItem).filter(Boolean);S.expenses=items.filter(x=>x.kind!=='reading');S.readings=items.filter(x=>x.kind==='reading');S.loaded=true;render()};
   try{if(!window.indexedDB)throw 0;await Local.init(onData);S.store=Local;setStatus('local')}catch{S.store=Mem;await Mem.init(onData);setStatus('mem')}
   try{if(navigator.storage&&navigator.storage.persisted)S.persist=await navigator.storage.persisted();const est=navigator.storage&&await navigator.storage.estimate();if(est)S.usage=est.usage}catch{}
   await Sync.load();paintStatus();renderStoreInfo();renderDrive();renderStart();Sync.soon(300);
